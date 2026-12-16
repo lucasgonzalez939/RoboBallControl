@@ -1,7 +1,8 @@
-const CACHE_NAME = 'robotic-ball-v1';
+const CACHE_NAME = 'robotic-ball-v2';
 const ASSETS = [
   './',
   './index.html',
+  './vision-auto.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
