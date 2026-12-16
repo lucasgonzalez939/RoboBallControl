@@ -632,6 +632,193 @@
         font-size: 0.8rem;
       }
     }
+
+    /* ==========================================================================
+       AUTO / CAMERA VISION MODE STYLES
+       ========================================================================== */
+    .auto-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+      gap: 0.85rem;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .auto-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .auto-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #090c11;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      touch-action: none;
+    }
+
+    .auto-stage canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      cursor: crosshair;
+    }
+
+    .auto-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      text-align: center;
+      padding: 1.25rem;
+      color: var(--text-muted);
+      background: radial-gradient(circle at center, #141b26 0%, #0b0e14 100%);
+    }
+
+    .auto-hud-bar {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      pointer-events: none;
+    }
+
+    .auto-mood-pill {
+      background: rgba(15, 19, 25, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .auto-ble-notice {
+      display: none;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+      padding: 0.22rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .auto-thought-bar {
+      margin-top: 0.55rem;
+      padding: 0.5rem 0.7rem;
+      background: #10151d;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      min-height: 2.1rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .auto-telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+
+    @media (max-width: 520px) {
+      .auto-telemetry-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .auto-stat {
+      background: #10151d;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 0.4rem 0.5rem;
+      font-family: monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .auto-stat strong {
+      display: block;
+      color: #38bdf8;
+      font-size: 0.82rem;
+      margin-top: 0.15rem;
+    }
+
+    .auto-personality-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.45rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .auto-personality-btn {
+      background: #131923;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      padding: 0.55rem 0.6rem;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      justify-content: flex-start;
+    }
+
+    .auto-personality-btn.active {
+      background: rgba(59, 130, 246, 0.22);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.35);
+    }
+
+    .auto-control-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .auto-select {
+      background: #10151d;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 0.45rem 0.6rem;
+      font-size: 0.84rem;
+      flex: 1;
+    }
+
+    .auto-swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+
+    .auto-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
   </style>
 </head>
 <body class="tab-drive-active">
@@ -645,6 +832,7 @@
     <!-- TABS SWITCHER -->
     <nav class="nav-tabs">
       <button class="nav-tab active" data-tab="tab-drive">Drive</button>
+      <button class="nav-tab" data-tab="tab-auto">Auto</button>
       <button class="nav-tab" data-tab="tab-dev">Dev</button>
       <button class="nav-tab" data-tab="tab-connect">Connect</button>
     </nav>
@@ -773,6 +961,117 @@
               <button class="secondary btnQuickMode" data-mode="2">Rainbow</button>
               <button class="secondary btnQuickMode" data-mode="3">Dazzle</button>
               <button class="secondary" id="btnQuickOff">Off</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: AUTO / CAMERA VISION PERSONALITY MODE
+         ====================================================================== -->
+    <section id="tab-auto" class="tab-content">
+      <div class="auto-layout">
+
+        <!-- CAMERA VIEWPORT & LIVE HUD -->
+        <div class="card">
+          <div class="card-title">
+            <span>Camera Vision Tracker</span>
+            <div class="row" style="gap: 0.4rem;">
+              <button id="btnAutoFlipCamera" class="secondary" style="font-size: 0.76rem; padding: 0.35rem 0.65rem;" disabled>🔄 Flip</button>
+              <button id="btnAutoEmergencyStop" class="danger" style="font-size: 0.76rem; padding: 0.35rem 0.7rem;">Brake ■</button>
+            </div>
+          </div>
+
+          <div class="auto-stage">
+            <video id="autoVideo" playsinline autoplay muted style="display: none;"></video>
+            <canvas id="autoCanvas"></canvas>
+
+            <div class="auto-hud-bar">
+              <span id="autoHudMood" class="auto-mood-pill">🧭 Idle</span>
+              <span id="autoBleNotice" class="auto-ble-notice">Preview Only (BLE Off)</span>
+            </div>
+
+            <div id="autoCameraPlaceholder" class="auto-placeholder">
+              <div style="font-size: 2.1rem;">📷</div>
+              <div style="font-weight: 700; color: var(--text);">Browser-Only Vision Autonomy</div>
+              <div style="font-size: 0.82rem; max-width: 320px;">
+                Point your phone or webcam at the floor with the ball in view. All tracking, heading math, and personality logic run 100% locally in your browser.
+              </div>
+            </div>
+          </div>
+
+          <div id="autoHudThought" class="auto-thought-bar">
+            Start the camera to let me see the room.
+          </div>
+
+          <div class="auto-control-row">
+            <button id="btnAutoToggleCamera" style="flex: 1;">📷 Start Camera</button>
+            <button id="btnAutoCalibrate" class="secondary" style="flex: 1;" disabled>🧭 Calibrate Heading</button>
+            <button id="btnAutoToggle" style="flex: 1;" disabled>✨ Start Autonomy</button>
+          </div>
+
+          <div class="auto-telemetry-grid">
+            <div class="auto-stat">Position<strong id="valAutoPos">Not found</strong></div>
+            <div class="auto-stat">Travel Dir<strong id="valAutoDir">--</strong></div>
+            <div class="auto-stat">Calib Offset<strong id="valAutoCalib">0° (Uncal)</strong></div>
+            <div class="auto-stat">Vision Rate<strong id="valAutoFps">0 fps</strong></div>
+          </div>
+        </div>
+
+        <!-- PERSONALITY & TRACKER SETTINGS -->
+        <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+          <div class="card" style="margin-bottom: 0;">
+            <div class="card-title">Ball Personality</div>
+            <div class="auto-personality-grid">
+              <button class="auto-personality-btn active" data-personality="curious">🧭 Curious</button>
+              <button class="auto-personality-btn" data-personality="playful">🐶 Playful</button>
+              <button class="auto-personality-btn" data-personality="shy">🙈 Shy</button>
+              <button class="auto-personality-btn" data-personality="guard">🛡️ Guard</button>
+              <button class="auto-personality-btn" data-personality="goto" style="grid-column: span 2;">🎯 Tap-to-Go Waypoint</button>
+            </div>
+            <div id="lblAutoPersonalityDesc" style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.35;">
+              Wanders smoothly, pauses to look around, and rolls over to investigate movement.
+            </div>
+
+            <div class="auto-control-row" style="margin-top: 0.7rem;">
+              <label style="font-size: 0.8rem; width: 105px;">Max Speed: <strong id="lblAutoMaxSpeed">55%</strong></label>
+              <input type="range" id="sliderAutoMaxSpeed" min="25" max="90" value="55" style="flex: 1;">
+            </div>
+            <div class="auto-control-row">
+              <label class="auto-checkbox-label">
+                <input type="checkbox" id="chkAutoMoodLed">
+                Expressive Mood LEDs (auto-shifts tracker hue)
+              </label>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 0;">
+            <div class="card-title">Ball Color Tracker</div>
+            <div class="auto-control-row" style="margin-top: 0;">
+              <div id="autoColorSwatch" class="auto-swatch" title="Tracked Color"></div>
+              <select id="selAutoColorPreset" class="auto-select">
+                <option value="cyan" selected>Cyan LED (Recommended)</option>
+                <option value="magenta">Magenta LED</option>
+                <option value="green">Neon Green LED</option>
+                <option value="yellow">Bright Gold LED</option>
+                <option value="custom">Custom (Tap Ball on Video)</option>
+              </select>
+              <button id="btnAutoSyncLed" class="secondary" style="font-size: 0.76rem; padding: 0.45rem 0.65rem;">Sync LED</button>
+            </div>
+
+            <div class="auto-control-row">
+              <label style="font-size: 0.8rem; width: 105px;">Tolerance: <strong id="lblAutoTol">100%</strong></label>
+              <input type="range" id="sliderAutoTol" min="0.5" max="1.8" step="0.1" value="1.0" style="flex: 1;">
+            </div>
+
+            <div class="auto-control-row" style="justify-content: space-between;">
+              <button id="btnAutoTapMode" class="secondary" style="font-size: 0.76rem; padding: 0.42rem 0.65rem;">Tap Video: Sample Color 🎨</button>
+              <label class="auto-checkbox-label">
+                <input type="checkbox" id="chkAutoMirror">
+                Mirror Video
+              </label>
             </div>
           </div>
         </div>
@@ -1420,7 +1719,7 @@ stop</textarea>
           return;
         }
         // Don't interrupt if user is actively touching the steering pad or running a macro
-        if (isTouching || isRunningSequence) {
+        if (isTouching || isRunningSequence || window.__visionAutoActive) {
           return;
         }
         await queryStatus();
@@ -1482,6 +1781,7 @@ stop</textarea>
         device.addEventListener('gattserverdisconnected', () => {
           log('Device disconnected', 'err');
           setConnectedUI(false);
+          window.dispatchEvent(new CustomEvent('robotball:disconnected'));
         });
 
         log(`Connecting to ${device.name}...`);
@@ -1499,6 +1799,7 @@ stop</textarea>
 
         setConnectedUI(true);
         log('Connected and ready!');
+        window.dispatchEvent(new CustomEvent('robotball:connected'));
 
         setTimeout(async () => {
           await queryStatus();
@@ -1549,6 +1850,18 @@ stop</textarea>
       }
     });
 
+    // Public read/write bridge for optional drive modules (e.g. vision-auto.js)
+    window.RobotBallAPI = {
+      isConnected: () => !!(device && device.gatt && device.gatt.connected && characteristic),
+      driveRaw,
+      stopBall,
+      resetBall,
+      sendRGB,
+      sendFrame,
+      log
+    };
+
   </script>
+  <script src="./vision-auto.js"></script>
 </body>
 </html>
